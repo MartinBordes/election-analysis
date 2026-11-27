@@ -427,10 +427,11 @@ function pickSession(pool, capacity, usedZones, quartierCount, maxPerQuartier, q
         return true;
     }
 
-    // Fill principal : 400m, score >= 45
+    // Seuils de score recalés sur l'échelle du fichier de nov. 2026 (même nb d'adresses qu'avec 45/40/30/20 avant)
+    // Fill principal : 400m, score >= 80
     let fillCount = 0;
-    while (left > 0 && fillCount < 20) { if (!applyFill(fillRound(0.0036, 45))) break; fillCount++; }
-    if (selected.length < 3 && left > 0) applyFill(fillRound(0.0054, 40));
+    while (left > 0 && fillCount < 20) { if (!applyFill(fillRound(0.0036, 80))) break; fillCount++; }
+    if (selected.length < 3 && left > 0) applyFill(fillRound(0.0054, 76));
     if (selected.length < 2 && left > 0) applyFill(fillRound(0.0072, 0));
 
     // Si session trop petite : passes supplémentaires avec critères assouplis
@@ -438,10 +439,10 @@ function pickSession(pool, capacity, usedZones, quartierCount, maxPerQuartier, q
     const lgtsNow = () => selected.reduce((s,a)=>s+(a.lgts||1),0);
     // Passes supplémentaires si session trop légère (P1 et P2)
     if (lgtsNow() < capacity * 0.7 && left > 0) {
-        while (left > 0 && fillCount < 30) { if (!applyFill(fillRound(0.0036, 30))) break; fillCount++; }
+        while (left > 0 && fillCount < 30) { if (!applyFill(fillRound(0.0036, 57))) break; fillCount++; }
     }
     if (lgtsNow() < capacity * 0.7 && left > 0) {
-        while (left > 0 && fillCount < 35) { if (!applyFill(fillRound(0.0036, 20))) break; fillCount++; }
+        while (left > 0 && fillCount < 35) { if (!applyFill(fillRound(0.0036, 30))) break; fillCount++; }
     }
 
     // Retirer du pool
