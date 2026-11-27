@@ -694,6 +694,7 @@ function addrInfosHTML(a) {
         ['Mélenchon 2022 (bureau)', a.mel22 != null ? fr(a.mel22) + ' %' : nd],
         ['Logements sociaux', a.ls != null ? fr(a.ls) : nd],
         ['Score', a.score != null ? fr(a.score) : nd],
+        ['Inscrits (approx.)', a.inscrits != null ? fr(a.inscrits) : nd],
     ];
     return `<div class="addr-infos">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 }
