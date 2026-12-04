@@ -696,6 +696,7 @@ function addrInfosHTML(a) {
         ['Score', a.score != null ? fr(a.score) : nd],
         ['Inscrits (approx.)', a.inscrits != null ? fr(a.inscrits) : nd],
     ];
+    if (a.residence) rows.unshift(['Nanterre Coop Habitat', `${escapeHtml(a.residence.replace(/^Résidence\s+/i, ''))} · ${fr(a.nch)} lgts`]);
     return `<div class="addr-infos">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 }
 function skipNoteHTML(a) {
